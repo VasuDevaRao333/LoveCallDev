@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b14">
+  <title>LoveCall — Stay close</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">♡</div>
+      <div><div class="brand">LoveCall</div><div class="tagline">A little closer, wherever you are</div></div>
+      <div class="connection"><i id="connectionDot"></i><span id="connectionText">Connecting</span></div>
+    </header>
+
+    <section class="join-screen" id="joinScreen">
+      <div class="hero-glow"></div>
+      <div class="join-card">
+        <div class="heart-orbit">♡</div>
+        <p class="eyebrow">YOUR PRIVATE SPACE</p>
+        <h1>Distance feels<br><span>smaller here.</span></h1>
+        <p class="intro">Join the same room to chat, share photos, and call each other.</p>
+        <label>Your name<input id="nameInput" maxlength="32" placeholder="Enter your name" autocomplete="name"></label>
+        <label>Room code<input id="roomInput" maxlength="40" placeholder="Create or enter a shared code"></label>
+        <button class="primary-btn" id="joinBtn">Enter your room <span>→</span></button>
+        <button class="text-btn" id="makeRoomBtn">Generate a room code</button>
+        <p class="hint">Share your room code privately with the other person.</p>
+      </div>
+    </section>
+
+    <section class="chat-screen hidden" id="chatScreen">
+      <aside class="sidebar">
+        <div class="room-label">YOUR ROOM</div>
+        <div class="room-code-row"><strong id="roomCodeLabel">----</strong><button id="copyRoomBtn" title="Copy room code">Copy</button></div>
+        <div class="people-card">
+          <div class="avatar">♡</div>
+          <div><strong id="myNameLabel">You</strong><small>You</small></div>
+          <span class="online-dot"></span>
+        </div>
+        <div class="people-card">
+          <div class="avatar other">✦</div>
+          <div><strong id="partnerName">Waiting...</strong><small id="partnerStatus">Not connected yet</small></div>
+          <span class="online-dot" id="partnerDot"></span>
+        </div>
+        <div class="sidebar-note">Just the two of you.<br>Make this moment count.</div>
+        <button class="leave-btn" id="leaveBtn">Leave room</button>
+      </aside>
+
+      <section class="conversation">
+        <header class="conversation-head">
+          <div><p class="eyebrow">YOUR CONVERSATION</p><h2 id="conversationTitle">Together, even apart</h2></div>
+          <div class="call-actions">
+            <button class="icon-btn voice" id="voiceCallBtn" title="Voice call">☎</button>
+            <button class="icon-btn video" id="videoCallBtn" title="Video call">▣</button>
+          </div>
+        </header>
+
+        <div class="messages" id="messages">
+          <div class="empty-state" id="emptyState"><div>♡</div><h3>Your story starts here</h3><p>Send a message or a photo to say hello.</p></div>
+        </div>
+
+        <div class="composer">
+          <input type="file" id="photoInput" accept="image/*" hidden>
+          <button class="attach-btn" id="photoBtn" title="Send a photo">＋</button>
+          <input id="messageInput" placeholder="Write something sweet..." maxlength="4000" autocomplete="off">
+          <button class="send-btn" id="sendBtn" title="Send message">➤</button>
+        </div>
+        <div class="composer-foot">Messages and photos are relayed live while both people are connected.</div>
+      </section>
+    </section>
+  </main>
+
+  <section class="call-overlay hidden" id="callOverlay">
+    <div class="call-backdrop"></div>
+    <div class="call-panel">
+      <div class="call-top"><span id="callModeLabel">VOICE CALL</span><span class="call-live"><i></i> LIVE</span></div>
+      <div class="video-stage" id="videoStage">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div class="remote-placeholder" id="remotePlaceholder"><div class="big-avatar">♡</div><h2 id="callPartnerName">Your person</h2><p id="callStatus">Calling...</p></div>
+      </div>
+      <div class="voice-avatar" id="voiceAvatar"><div class="big-avatar">♡</div><h2 id="voicePartnerName">Your person</h2><p id="voiceCallStatus">Connecting...</p></div>
+      <div class="call-controls">
+        <button class="control-btn" id="muteBtn"><span>🎙</span><small>Mute</small></button>
+        <button class="control-btn" id="speakerBtn"><span>🔊</span><small>Speaker</small></button>
+        <button class="control-btn" id="cameraBtn"><span>▣</span><small>Camera off</small></button>
+        <button class="control-btn" id="flipBtn"><span>↻</span><small>Flip</small></button>
+        <button class="control-btn accept hidden" id="acceptBtn"><span>✓</span><small>Accept</small></button>
+        <button class="control-btn end" id="endCallBtn"><span>✕</span><small>End</small></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
