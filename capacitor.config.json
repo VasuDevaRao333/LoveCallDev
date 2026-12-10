@@ -1,0 +1,10 @@
+{
+  "appId": "com.lovecall.app",
+  "appName": "LoveCall",
+  "webDir": "dist",
+  "server": {
+    "url": "https://lovecalldev-dkgp.onrender.com",
+    "cleartext": false,
+    "allowNavigation": ["*.onrender.com"]
+  }
+}
